@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f2">
+    <meta name="description" content="Discover everyday essentials and thoughtful finds at Nook.">
+    <title>Nook — Little things, lovely living</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div class="announcement">A little treat for your first order: <strong>10% off</strong> with code <strong>HELLO10</strong></div>
+
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Nook home">nook<span>.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#shop">Shop</a>
+            <a href="#shop" data-nav-category="jewelery">Accessories</a>
+            <a href="#about">Our story</a>
+        </nav>
+        <div class="header-actions">
+            <label class="search-box">
+                <span class="sr-only">Search products</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+                <input id="search-input" type="search" placeholder="Search finds..." autocomplete="off">
+            </label>
+            <button class="icon-button favorite-shortcut" id="favorites-filter" type="button" aria-label="Show favorites" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 8.8c0 4.1-8.4 10-8.4 10s-8.4-5.9-8.4-10a4.5 4.5 0 0 1 8.4-2.2 4.5 4.5 0 0 1 8.4 2.2Z"></path></svg>
+            </button>
+            <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping bag">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+                <span class="cart-label">Bag</span><span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-dot"></span> GOOD THINGS, GATHERED</span>
+                <h1 id="hero-title">Make room for<br>the <em>lovely</em> little things.</h1>
+                <p>Everyday pieces, considered details, and small joys that make a place feel like yours.</p>
+                <a class="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+                <div class="hero-note"><span class="note-stars" aria-hidden="true">✳</span> Thoughtfully picked, always.</div>
+            </div>
+            <div class="hero-art" role="img" aria-label="Warm, sunlit still life with flowers and home decor">
+                <div class="sun"></div>
+                <div class="arch arch-back"></div>
+                <div class="arch arch-front"></div>
+                <div class="vase"><span class="vase-neck"></span></div>
+                <div class="flower-stem stem-one"><i></i><i></i><b></b></div>
+                <div class="flower-stem stem-two"><i></i><i></i><b></b></div>
+                <div class="flower-stem stem-three"><i></i><i></i><b></b></div>
+                <div class="hero-caption">A softer kind of everyday <span>✳</span></div>
+            </div>
+            <div class="hero-side-note">OBJECTS FOR SLOWER DAYS&nbsp; · &nbsp;EST. 2024</div>
+        </section>
+
+        <section class="shop-section" id="shop" aria-labelledby="shop-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE GOOD STUFF</span>
+                    <h2 id="shop-title">Find your new favorite.</h2>
+                </div>
+                <p>Useful, beautiful, and just a little bit unexpected.</p>
+            </div>
+
+            <div class="shop-controls">
+                <div class="category-list" id="category-list" aria-label="Filter by category"></div>
+                <label class="sort-control">Sort by
+                    <select id="sort-select" aria-label="Sort products">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: low to high</option>
+                        <option value="price-high">Price: high to low</option>
+                        <option value="rating">Top rated</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="results-line"><span id="results-count">Finding lovely things...</span></div>
+            <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true"></div>
+            <div class="status-message" id="status-message" role="status" hidden></div>
+        </section>
+
+        <section class="about-strip" id="about">
+            <span class="about-sparkle" aria-hidden="true">✳</span>
+            <p>A home isn't made in a day. It's collected, little by little.</p>
+            <a href="#shop">Find your little something <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="#" aria-label="Nook home">nook<span>.</span></a>
+        <p>Good things for everyday living.</p>
+        <span>Made for your kind of home&nbsp; · &nbsp;© <span id="year"></span> Nook</span>
+    </footer>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <div><span class="eyebrow">YOUR LITTLE FINDS</span><h2 id="cart-title">Shopping bag <span id="dialog-cart-count">(0)</span></h2></div>
+            <button class="icon-button close-cart" id="close-cart" type="button" aria-label="Close shopping bag">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty">Your bag is taking a little nap.<br>Let's find it something lovely.</div>
+        <div class="cart-footer">
+            <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+            <p>Shipping and taxes calculated at checkout.</p>
+            <button class="button button-dark checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+            <span class="demo-note">This is a frontend demo — checkout isn't connected.</span>
+        </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
